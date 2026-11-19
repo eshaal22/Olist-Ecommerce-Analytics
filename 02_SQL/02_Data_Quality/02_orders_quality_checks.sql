@@ -56,9 +56,19 @@ GROUP BY order_status
 ORDER BY order_count DESC;
 
 -- 6.How many orders have missing delivery dates?
-SELECT 
-    COUNT(order_id) AS Missing_Delivery_Dates
-FROM Orders
-WHERE order_delivered_customer_date IS NULL;
+    SELECT 
+        COUNT(order_id) AS Missing_Delivery_Dates
+    FROM Orders
+    WHERE order_delivered_customer_date IS NULL;
 
 --7.How many orders are missing carrier delivery dates?
+SELECT  
+     COUNT(order_id) AS Missing_Carrier_Delivery_Dates
+FROM Orders
+WHERE order_delivered_carrier_date IS NULL; 
+
+--8.How many orders have an estimated delivery date missing?
+SELECT 
+    COUNT(order_id) AS Missing_Estimated_Delivery_Dates
+FROM orders
+WHERE order_estimated_delivery_date IS NULL;
