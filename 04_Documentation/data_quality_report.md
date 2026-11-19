@@ -20,3 +20,17 @@ Key Findings
 - No estimated delivery dates are missing.
 
 Missing delivery dates may be related to orders that were not delivered or incomplete records. These values should be investigated before cleaning.
+
+### Investigation: Delivered Orders with Missing Delivery Dates
+
+A total of 8 orders have a `delivered` status but a missing `order_delivered_customer_date`.
+
+These records indicate a possible inconsistency in the source dataset.
+
+**Action:** Keep these records unchanged and flag them for further investigation. Do not invent replacement delivery dates or delete the orders.
+
+### Investigation: Overlapping Missing Delivery Dates
+
+One delivered order (`2d858f451373b04fb5c984a1cc2defaf`) has both a missing carrier delivery date and a missing customer delivery date.
+
+This record is flagged as a data quality issue. The original NULL values are preserved.
